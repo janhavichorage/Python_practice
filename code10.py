@@ -1,0 +1,19 @@
+import threading
+
+counter =0
+
+def increase_counter():
+    global counter
+    for _ in range(1000000):
+        counter+=1
+
+t1=threading.Thread(target=increase_counter)
+t2=threading.Thread(target=increase_counter)
+
+t1.start()
+t2.start()
+t1.join()
+t2.join()
+
+
+print("counter:",counter)
